@@ -1,0 +1,148 @@
+[
+  {
+    "number": 91,
+    "title": "连贯练习 1 · 缠丝与开肩开胯",
+    "short_title": "连贯练习 1 · 缠丝与开肩开胯",
+    "asset": "assets/videos/091.mp4",
+    "bytes": 181033696,
+    "sha256": "004d7c7dc90a46ab27d780f66f9136a1e31b53f8277c7686abfc4cd6fc4aaa6e",
+    "category": "专项练习",
+    "duration_seconds": 639.6,
+    "source_courses": [
+      "008",
+      "009",
+      "010",
+      "011",
+      "012",
+      "013",
+      "014",
+      "015",
+      "016",
+      "017"
+    ]
+  },
+  {
+    "number": 92,
+    "title": "连贯练习 2 · 松腰松踝与内功",
+    "short_title": "连贯练习 2 · 松腰松踝与内功",
+    "asset": "assets/videos/092.mp4",
+    "bytes": 191130573,
+    "sha256": "39a9cd7267a34f878606623fe389c66dd6bba31f5f2dbc63cfdcd8028634e7d6",
+    "category": "专项练习",
+    "duration_seconds": 674.92,
+    "source_courses": [
+      "018",
+      "019",
+      "020",
+      "021",
+      "022",
+      "030",
+      "031",
+      "032",
+      "035",
+      "036"
+    ]
+  },
+  {
+    "number": 93,
+    "title": "连贯练习 3 · 杨氏动作",
+    "short_title": "连贯练习 3 · 杨氏动作",
+    "asset": "assets/videos/093.mp4",
+    "bytes": 85753117,
+    "sha256": "9cb0f91f85f3e2880e346c6b1347c6b596b2210ee75d7895b17c4f26ca581ec7",
+    "category": "专项练习",
+    "duration_seconds": 303.16,
+    "source_courses": [
+      "037",
+      "038",
+      "039",
+      "040",
+      "041",
+      "042",
+      "043",
+      "044",
+      "045",
+      "046"
+    ]
+  },
+  {
+    "number": 94,
+    "title": "连贯练习 4 · 杨氏、陈氏与六合八法",
+    "short_title": "连贯练习 4 · 杨氏、陈氏与六合八法",
+    "asset": "assets/videos/094.mp4",
+    "bytes": 78172211,
+    "sha256": "bf17c8fd849e9063b5427718f91bf514a93581af8282aa1b64adc5a357a2d328",
+    "category": "专项练习",
+    "duration_seconds": 276.16,
+    "source_courses": [
+      "047",
+      "048",
+      "051",
+      "055",
+      "060",
+      "064",
+      "065",
+      "068",
+      "070",
+      "073"
+    ]
+  },
+  {
+    "number": 95,
+    "title": "连贯练习 5 · 补充动作一",
+    "short_title": "连贯练习 5 · 补充动作一",
+    "asset": "assets/videos/095.mp4",
+    "bytes": 95724867,
+    "sha256": "cac30f5b5f3fee682a83e315661cb8cadd1b07e8de6e5ea2e92971f5fde5d20c",
+    "category": "专项练习",
+    "duration_seconds": 338.112,
+    "source_courses": [
+      "028",
+      "050",
+      "056",
+      "057",
+      "061",
+      "066",
+      "069",
+      "072",
+      "074",
+      "076"
+    ]
+  },
+  {
+    "number": 96,
+    "title": "连贯练习 6 · 补充动作二",
+    "short_title": "连贯练习 6 · 补充动作二",
+    "asset": "assets/videos/096.mp4",
+    "bytes": 96563834,
+    "sha256": "9294af9e4ece0e6a15b0e991cd8e3ab4391707591685639a8e27294b32b6aca7",
+    "category": "专项练习",
+    "duration_seconds": 341.16,
+    "source_courses": [
+      "027",
+      "029",
+      "052",
+      "053",
+      "054",
+      "058",
+      "059",
+      "067",
+      "071",
+      "077"
+    ]
+  },
+  {
+    "number": 97,
+    "title": "连贯练习 7 · 杨氏与陈氏整套练习",
+    "short_title": "连贯练习 7 · 杨氏与陈氏整套练习",
+    "asset": "assets/videos/097.mp4",
+    "bytes": 109993983,
+    "sha256": "1658f54875b5a62cf2e3d8ae6c3b4575ccc2198e7636b8055724b0980b313221",
+    "category": "专项练习",
+    "duration_seconds": 390.12,
+    "source_courses": [
+      "049",
+      "062"
+    ]
+  }
+]

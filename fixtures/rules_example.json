@@ -1,0 +1,52 @@
+{
+  "rule_version": "prototype-0.1",
+  "status": "unvalidated_engineering_example",
+  "medical_standard": false,
+  "data_mode": "demo",
+  "sleep": {
+    "demo_goal_minutes": 480,
+    "real_goal_requires_confirmation": true,
+    "display_cap": 100,
+    "group_gap_minutes": 90
+  },
+  "activity": {
+    "metric": "appleExerciseTime",
+    "recent_completed_days": 3,
+    "recent_min_valid_days": 3,
+    "baseline_preceding_days": 28,
+    "baseline_min_valid_days": 14,
+    "elevated_index_threshold": 125,
+    "baseline_must_be_positive": true
+  },
+  "regularity": {
+    "history_days": 14,
+    "min_valid_nights": 7,
+    "max_small_shift_minutes": 60,
+    "score_zero_at_minutes": 180,
+    "circular_minutes_period": 1440
+  },
+  "bits_bottom_to_top": [
+    "sleep_goal_met",
+    "activity_elevated",
+    "schedule_small_shift"
+  ],
+  "missing_behavior": "insufficient_data",
+  "motion": {
+    "confidence_min": 0.6,
+    "coverage_min": 0.8,
+    "cycles_min": 3,
+    "weights": {
+      "completion": 0.4,
+      "tempo": 0.3,
+      "amplitude": 0.3
+    },
+    "unreviewed_template_label": "工程演示分"
+  },
+  "exclude": [
+    "subjective_feeling",
+    "emotion",
+    "fatigue_self_report",
+    "diet_assessment",
+    "heart_rate_recovery_inference"
+  ]
+}

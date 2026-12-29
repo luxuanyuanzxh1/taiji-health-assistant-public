@@ -1,0 +1,372 @@
+{
+  "fixture_note": "合成测试输入；不是用户实际健康记录",
+  "valid_cases": [
+    {
+      "case_id": "qian",
+      "data_mode": "demo",
+      "sleep_minutes": 510,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        45,
+        45,
+        45
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 30,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        1,
+        1,
+        1
+      ],
+      "expected_state": "qian",
+      "expected_label": "乾 · 活跃平稳",
+      "expected_sleep_score": 100.0,
+      "expected_activity_index": 150.0,
+      "expected_regularity_score": 83.33333333333334
+    },
+    {
+      "case_id": "dui",
+      "data_mode": "demo",
+      "sleep_minutes": 510,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        45,
+        45,
+        45
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 90,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        1,
+        1,
+        0
+      ],
+      "expected_state": "dui",
+      "expected_label": "兑 · 动后休整",
+      "expected_sleep_score": 100.0,
+      "expected_activity_index": 150.0,
+      "expected_regularity_score": 50.0
+    },
+    {
+      "case_id": "li",
+      "data_mode": "demo",
+      "sleep_minutes": 510,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        20,
+        20,
+        20
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 30,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        1,
+        0,
+        1
+      ],
+      "expected_state": "li",
+      "expected_label": "离 · 蓄势待动",
+      "expected_sleep_score": 100.0,
+      "expected_activity_index": 66.66666666666667,
+      "expected_regularity_score": 83.33333333333334
+    },
+    {
+      "case_id": "zhen",
+      "data_mode": "demo",
+      "sleep_minutes": 510,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        20,
+        20,
+        20
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 90,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        1,
+        0,
+        0
+      ],
+      "expected_state": "zhen",
+      "expected_label": "震 · 温和启动",
+      "expected_sleep_score": 100.0,
+      "expected_activity_index": 66.66666666666667,
+      "expected_regularity_score": 50.0
+    },
+    {
+      "case_id": "xun",
+      "data_mode": "demo",
+      "sleep_minutes": 420,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        45,
+        45,
+        45
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 30,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        0,
+        1,
+        1
+      ],
+      "expected_state": "xun",
+      "expected_label": "巽 · 活跃宜缓",
+      "expected_sleep_score": 87.5,
+      "expected_activity_index": 150.0,
+      "expected_regularity_score": 83.33333333333334
+    },
+    {
+      "case_id": "kan",
+      "data_mode": "demo",
+      "sleep_minutes": 420,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        45,
+        45,
+        45
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 90,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        0,
+        1,
+        0
+      ],
+      "expected_state": "kan",
+      "expected_label": "坎 · 休整优先",
+      "expected_sleep_score": 87.5,
+      "expected_activity_index": 150.0,
+      "expected_regularity_score": 50.0
+    },
+    {
+      "case_id": "gen",
+      "data_mode": "demo",
+      "sleep_minutes": 420,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        20,
+        20,
+        20
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 30,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        0,
+        0,
+        1
+      ],
+      "expected_state": "gen",
+      "expected_label": "艮 · 收敛养息",
+      "expected_sleep_score": 87.5,
+      "expected_activity_index": 66.66666666666667,
+      "expected_regularity_score": 83.33333333333334
+    },
+    {
+      "case_id": "kun",
+      "data_mode": "demo",
+      "sleep_minutes": 420,
+      "sleep_goal_minutes": 480,
+      "recent_activity_daily_minutes": [
+        20,
+        20,
+        20
+      ],
+      "baseline_activity_daily_minutes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "schedule_offset_minutes": 90,
+      "valid_history_nights": 7,
+      "expected_bits_bottom_to_top": [
+        0,
+        0,
+        0
+      ],
+      "expected_state": "kun",
+      "expected_label": "坤 · 安静蓄力",
+      "expected_sleep_score": 87.5,
+      "expected_activity_index": 66.66666666666667,
+      "expected_regularity_score": 50.0
+    }
+  ],
+  "missing_cases": [
+    {
+      "case_id": "missing_sleep",
+      "unknown_dimensions": [
+        "S"
+      ],
+      "expected_state": "insufficient_data"
+    },
+    {
+      "case_id": "insufficient_activity_history",
+      "valid_days": 13,
+      "expected_state": "insufficient_data"
+    },
+    {
+      "case_id": "zero_activity_baseline",
+      "baseline_activity_minutes": 0,
+      "expected_state": "insufficient_data"
+    },
+    {
+      "case_id": "insufficient_regularity_history",
+      "valid_nights": 6,
+      "expected_state": "insufficient_data"
+    },
+    {
+      "case_id": "goal_not_set",
+      "sleep_goal_minutes": null,
+      "expected_state": "insufficient_data"
+    },
+    {
+      "case_id": "timezone_change",
+      "comparable": false,
+      "expected_state": "insufficient_data"
+    }
+  ],
+  "boundary_cases": [
+    {
+      "case_id": "threshold_exact",
+      "sleep_minutes": 480,
+      "goal_minutes": 480,
+      "activity_index": 125,
+      "schedule_offset_minutes": 60,
+      "expected_bits_bottom_to_top": [
+        1,
+        1,
+        1
+      ],
+      "expected_state": "qian"
+    },
+    {
+      "case_id": "clock_wrap",
+      "time_a": "23:50",
+      "time_b": "00:10",
+      "expected_shortest_offset_minutes": 20
+    }
+  ]
+}

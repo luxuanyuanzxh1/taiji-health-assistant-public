@@ -1,0 +1,17 @@
+{
+  "name": "taiji-browser-runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/runtime-src/runtime.js --bundle --format=iife --target=safari17,chrome120 --outfile=web/runtime/taiji.js && node tools/copy_web_models.mjs",
+    "test": "node --test web/runtime-src/*.test.js"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.32",
+    "@ricky0123/vad-web": "^0.0.30",
+    "onnxruntime-web": "1.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

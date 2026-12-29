@@ -1,0 +1,933 @@
+[
+  {
+    "number": 1,
+    "title": "序言",
+    "asset": "assets/videos/001.mp4",
+    "bytes": 28945897,
+    "sha256": "e2d6341ff6b0aeaee9a22fec09b3d74fbc40dafce2be36e5b207aae735d89a5e",
+    "category": "套路教学",
+    "duration_seconds": 164.32
+  },
+  {
+    "number": 2,
+    "title": "先导课",
+    "asset": "assets/videos/002.mp4",
+    "bytes": 7796977,
+    "sha256": "a3ea53b0a216af65953a380a3aa034721f1e06edcf6273250d45b1bad0439a8a",
+    "category": "陈式基础",
+    "duration_seconds": 55.84
+  },
+  {
+    "number": 4,
+    "title": "太极拳登堂入室的不二法门——太极缠丝功概述",
+    "asset": "assets/videos/004.mp4",
+    "bytes": 27135878,
+    "sha256": "6815b469814a42998629645f8715c2c1916a88c952d4670503c43fa3dc9d8d8f",
+    "short_title": "太极缠丝功概述",
+    "category": "专项练习",
+    "duration_seconds": 153.8
+  },
+  {
+    "number": 5,
+    "title": "缠丝功运行路线详解",
+    "asset": "assets/videos/005.mp4",
+    "bytes": 97277493,
+    "sha256": "4874e3c125b88031d8f482356ba12b09b35ba3a0ef4fd3e0a60ee268b931c3a5",
+    "category": "套路教学",
+    "duration_seconds": 602.0
+  },
+  {
+    "number": 6,
+    "title": "缠丝功劲力架构详解",
+    "asset": "assets/videos/006.mp4",
+    "bytes": 45840632,
+    "sha256": "34aea394ea4ae66a8e02567e5231261a8216799fd525cfa652edb21d732e64b0",
+    "category": "专项练习",
+    "duration_seconds": 257.72
+  },
+  {
+    "number": 7,
+    "title": "缠丝功吐纳运气详解",
+    "asset": "assets/videos/007.mp4",
+    "bytes": 27320037,
+    "sha256": "8a900e832804d8e6fb2cf2a432eb484cc41f2aa5b403439db61cb62c18de2a50",
+    "category": "零基础",
+    "duration_seconds": 149.8
+  },
+  {
+    "number": 8,
+    "title": "单手正圈缠丝动作精要与带领练习",
+    "asset": "assets/videos/008.mp4",
+    "bytes": 124944204,
+    "sha256": "4998ffbba2adafd693ec5b468bd636ac92e9990cca9fbd7926aeea1b1c48ad93",
+    "short_title": "单手正圈缠丝",
+    "category": "专项练习",
+    "duration_seconds": 757.28
+  },
+  {
+    "number": 9,
+    "title": "单手反圈缠丝动作精要与带领练习",
+    "asset": "assets/videos/009.mp4",
+    "bytes": 146781460,
+    "sha256": "e9ce6d345947a1d6f6527ec6c28929a453afeb4136359b458de8b161a6311d02",
+    "short_title": "单手反圈缠丝",
+    "category": "专项练习",
+    "duration_seconds": 809.52
+  },
+  {
+    "number": 10,
+    "title": "双手正圈缠丝动作精要与带领练习",
+    "asset": "assets/videos/010.mp4",
+    "bytes": 96883217,
+    "sha256": "7bcc59b582407186a72c9d8c8c30b757c5afe9a0eafab3061cb8854ab163278b",
+    "short_title": "双手正圈缠丝",
+    "category": "零基础",
+    "duration_seconds": 473.28
+  },
+  {
+    "number": 11,
+    "title": "双手反圈缠丝动作精要与带领练习",
+    "asset": "assets/videos/011.mp4",
+    "bytes": 52326619,
+    "sha256": "75cefdc35259de20eef9fbab6b812965eb6a494f9b5e806cf35f5eeba65c630f",
+    "short_title": "双手反圈缠丝",
+    "category": "陈式基础",
+    "duration_seconds": 341.0
+  },
+  {
+    "number": 12,
+    "title": "开肩秘诀之开背抻肩",
+    "asset": "assets/videos/012.mp4",
+    "bytes": 32015538,
+    "sha256": "119faa6d346afe6eb17e9e3491d3ebff50078170010ba240d037edc6ab6e6dd8",
+    "category": "套路教学",
+    "duration_seconds": 238.44
+  },
+  {
+    "number": 13,
+    "title": "开肩秘诀之甩臂活肩",
+    "asset": "assets/videos/013.mp4",
+    "bytes": 36911609,
+    "sha256": "06b1c95abd7162c7debd69238ed5f0c5f082b4dc01657f2f0f2c47690337bbb3",
+    "category": "零基础",
+    "duration_seconds": 259.52
+  },
+  {
+    "number": 14,
+    "title": "开肩秘诀之通臂晃肩",
+    "asset": "assets/videos/014.mp4",
+    "bytes": 35646895,
+    "sha256": "1c32ca54e45d4545759abf063a3e9430f32f19646d1e3f1710030eb9b6181eaf",
+    "category": "陈式基础",
+    "duration_seconds": 266.44
+  },
+  {
+    "number": 15,
+    "title": "开胯秘诀之弓马挪移",
+    "asset": "assets/videos/015.mp4",
+    "bytes": 51666586,
+    "sha256": "8a2c99578ff5f0a2ef8fecf378574b0a75a6b50876db697abbbef200ec79f997",
+    "category": "零基础",
+    "duration_seconds": 368.08
+  },
+  {
+    "number": 16,
+    "title": "开胯秘诀之一苇渡江",
+    "asset": "assets/videos/016.mp4",
+    "bytes": 35140130,
+    "sha256": "ae2a90af956a4caad3ab83de27c548928fd4ed804be6c448e7af3b4dcc2f9967",
+    "category": "零基础",
+    "duration_seconds": 276.88
+  },
+  {
+    "number": 17,
+    "title": "开胯秘诀之摇山晃海",
+    "asset": "assets/videos/017.mp4",
+    "bytes": 49448739,
+    "sha256": "383690cb6d5203e63430e61e014da0c10b7ba864764b459afdb9a45bfd6e882e",
+    "category": "陈式基础",
+    "duration_seconds": 385.48
+  },
+  {
+    "number": 18,
+    "title": "松腰秘诀之货郎击鼓",
+    "asset": "assets/videos/018.mp4",
+    "bytes": 33482436,
+    "sha256": "621dd19aa58a26197c253510385cf5c8bf59a03467c9dcab645dea3bb4932883",
+    "category": "陈式基础",
+    "duration_seconds": 277.76
+  },
+  {
+    "number": 19,
+    "title": "松腰秘诀之弓步拧身",
+    "asset": "assets/videos/019.mp4",
+    "bytes": 68466979,
+    "sha256": "9e0b37a636f46b6447463dfb5e750ea1fc2dc01a0592a808d1be7c3cd69ea298",
+    "category": "套路教学",
+    "duration_seconds": 470.2
+  },
+  {
+    "number": 20,
+    "title": "松腰秘诀之水中捞月",
+    "asset": "assets/videos/020.mp4",
+    "bytes": 44427617,
+    "sha256": "a789e126275d7c1b638f55bc4b7fff59618850184016421257cc0f56487e882b",
+    "category": "套路教学",
+    "duration_seconds": 345.96
+  },
+  {
+    "number": 21,
+    "title": "松踝秘诀之步步轮回",
+    "asset": "assets/videos/021.mp4",
+    "bytes": 45568830,
+    "sha256": "ca7d1a6d15f15d705fcf1128171787a1952a680c78009aa99611b6ba5238574d",
+    "category": "零基础",
+    "duration_seconds": 386.6
+  },
+  {
+    "number": 22,
+    "title": "松踝秘诀之足画太极",
+    "asset": "assets/videos/022.mp4",
+    "bytes": 27066644,
+    "sha256": "6ea92f89d4cfadd0de0eebb8fa7cfd2387295d029cd5665d9b243449524c3d5a",
+    "category": "专项练习",
+    "duration_seconds": 230.84
+  },
+  {
+    "number": 23,
+    "title": "松腕秘诀之抖腕",
+    "asset": "assets/videos/023.mp4",
+    "bytes": 26131056,
+    "sha256": "2b594ad14a732882778ec5db2bd9da59afe93b045f64c979214d77585cf65e20",
+    "category": "陈式基础",
+    "duration_seconds": 229.2
+  },
+  {
+    "number": 24,
+    "title": "松腕秘诀之旋腕",
+    "asset": "assets/videos/024.mp4",
+    "bytes": 15643698,
+    "sha256": "bda815a594973fb3dce92f39e865bcd29d8ee4b723a73469119c26ba1a3b9b0a",
+    "category": "零基础",
+    "duration_seconds": 139.36
+  },
+  {
+    "number": 25,
+    "title": "松腕秘诀之切腕",
+    "asset": "assets/videos/025.mp4",
+    "bytes": 17860845,
+    "sha256": "308956103c14a392fee24a62de5679326d17a611207153d276f36f3b07631262",
+    "category": "专项练习",
+    "duration_seconds": 142.68
+  },
+  {
+    "number": 26,
+    "title": "究竟什么是真正的内功",
+    "asset": "assets/videos/026.mp4",
+    "bytes": 24111560,
+    "sha256": "1fa720a90258b6ed19a97e278a3a89a1c5b08f4acb2a1c85a6f23f7b625d35d2",
+    "category": "专项练习",
+    "duration_seconds": 177.64
+  },
+  {
+    "number": 27,
+    "title": "内功修炼之浑圆桩",
+    "asset": "assets/videos/027.mp4",
+    "bytes": 73258659,
+    "sha256": "49a479aa53a99eec9cd6e0347eca8da0d26731d00eafc3ed00a4afaf0df106f7",
+    "category": "专项练习",
+    "duration_seconds": 613.16
+  },
+  {
+    "number": 28,
+    "title": "内功修炼之独立桩",
+    "asset": "assets/videos/028.mp4",
+    "bytes": 76055694,
+    "sha256": "7c13e3ff20729e9765a111bcaa3cbfb116da37e20ea49b5fab7a70f98fb37370",
+    "category": "套路教学",
+    "duration_seconds": 596.36
+  },
+  {
+    "number": 29,
+    "title": "内功修炼之抱球桩",
+    "asset": "assets/videos/029.mp4",
+    "bytes": 60913965,
+    "sha256": "1e2302da2f2e7c6bb8c1e8d783f233604f51942ffe88968ac76274b78b2082e9",
+    "category": "套路教学",
+    "duration_seconds": 501.08
+  },
+  {
+    "number": 30,
+    "title": "内功修炼之倒卷肱",
+    "asset": "assets/videos/030.mp4",
+    "bytes": 56509167,
+    "sha256": "04f9e26c6621141b617e2278b68bba3e65ae9630f5e1c2dabc8336a6b11612cf",
+    "category": "专项练习",
+    "duration_seconds": 484.88
+  },
+  {
+    "number": 31,
+    "title": "内功修炼之搂膝坳步",
+    "asset": "assets/videos/031.mp4",
+    "bytes": 64315414,
+    "sha256": "698766119faf1df4d6678623c36d4c73683e2a6052577ba13807e644f653b3a3",
+    "category": "套路教学",
+    "duration_seconds": 586.92
+  },
+  {
+    "number": 32,
+    "title": "内功秘诀之野马分鬃",
+    "asset": "assets/videos/032.mp4",
+    "bytes": 57318827,
+    "sha256": "90b799d529eaa5052151a3686c6e42123faedb584f1d54fdcb1eeac3413e3708",
+    "category": "套路教学",
+    "duration_seconds": 441.04
+  },
+  {
+    "number": 33,
+    "title": "古传真人起居法上",
+    "asset": "assets/videos/033.mp4",
+    "bytes": 43734192,
+    "sha256": "47ab3c20b3e926c3dbff4be4c07c81a5100768850249c75e288b03fec32790dd",
+    "category": "陈式基础",
+    "duration_seconds": 475.32
+  },
+  {
+    "number": 34,
+    "title": "古传真人起居法下",
+    "asset": "assets/videos/034.mp4",
+    "bytes": 23947440,
+    "sha256": "a3b19f3f40240225e0f22da816b11cd09733a1772c55927250da074398455075",
+    "category": "零基础",
+    "duration_seconds": 260.84
+  },
+  {
+    "number": 35,
+    "title": "古传真人起居法带领练习",
+    "asset": "assets/videos/035.mp4",
+    "bytes": 17872539,
+    "sha256": "61ccb2e132d6771262c7156687e6e2ad9f1f7374a4ab4a6a693a92000db6199b",
+    "category": "零基础",
+    "duration_seconds": 200.0
+  },
+  {
+    "number": 36,
+    "title": "杨氏太极炼神十三势第一式提手上势",
+    "asset": "assets/videos/036.mp4",
+    "bytes": 56841453,
+    "sha256": "3e2388a4ba4cef9e7884d55bae352f282e94c07a694cdca9729cd79faec0a455",
+    "short_title": "杨氏第一式·提手上势",
+    "category": "专项练习",
+    "duration_seconds": 488.36
+  },
+  {
+    "number": 37,
+    "title": "杨氏太极炼神十三势第二式白鹤亮翅",
+    "asset": "assets/videos/037.mp4",
+    "bytes": 72197415,
+    "sha256": "f6151f4809db8409009387ed4947a68a57e0d617fe05d55854ff8656e66ba42e",
+    "short_title": "杨氏第二式·白鹤亮翅",
+    "category": "零基础",
+    "duration_seconds": 559.76
+  },
+  {
+    "number": 38,
+    "title": "杨氏太极炼神十三势第三式搂膝拗步",
+    "asset": "assets/videos/038.mp4",
+    "bytes": 71378220,
+    "sha256": "f22c8e2e45b06e23abfbf96515d92c2651a91723528a6c1652a6cdc52bc72481",
+    "short_title": "杨氏第三式·搂膝拗步",
+    "category": "套路教学",
+    "duration_seconds": 559.32
+  },
+  {
+    "number": 39,
+    "title": "杨氏太极炼神十三势第四式野马分鬃",
+    "asset": "assets/videos/039.mp4",
+    "bytes": 77405987,
+    "sha256": "ee59ac52f8201ce61729526453734f9bb530435393031253d8bfac30d4319280",
+    "short_title": "杨氏第四式·野马分鬃",
+    "category": "专项练习",
+    "duration_seconds": 636.84
+  },
+  {
+    "number": 40,
+    "title": "杨氏太极炼神十三势第五式下势",
+    "asset": "assets/videos/040.mp4",
+    "bytes": 87985126,
+    "sha256": "b9b4cb76136e986b9abedbf21faf69f039d1afda946a371836f29e0b0ca02266",
+    "short_title": "杨氏第五式·下势",
+    "category": "零基础",
+    "duration_seconds": 625.2
+  },
+  {
+    "number": 41,
+    "title": "杨氏太极炼神十三势第六式金鸡独立",
+    "asset": "assets/videos/041.mp4",
+    "bytes": 57344519,
+    "sha256": "6afd88cd1a7adf2a2d8efcb215431d3ec1053126a2db423ce8b91f101127cc8f",
+    "short_title": "杨氏第六式·金鸡独立",
+    "category": "专项练习",
+    "duration_seconds": 429.6
+  },
+  {
+    "number": 42,
+    "title": "杨氏太极炼神十三势第七式双峰贯耳",
+    "asset": "assets/videos/042.mp4",
+    "bytes": 45502973,
+    "sha256": "b9a18d6c67ac5a486bc98fb4b018dbb3d38e354d5c0f5c8825c05ecc5ddef8d6",
+    "short_title": "杨氏第七式·双峰贯耳",
+    "category": "专项练习",
+    "duration_seconds": 315.04
+  },
+  {
+    "number": 43,
+    "title": "杨氏太极炼神十三势第八式单鞭",
+    "asset": "assets/videos/043.mp4",
+    "bytes": 48243136,
+    "sha256": "454bb5753c6355c27b827d55074ccc48a4c7234bd2af06afdb243e779c8558ad",
+    "short_title": "杨氏第八式·单鞭",
+    "category": "陈式基础",
+    "duration_seconds": 335.92
+  },
+  {
+    "number": 44,
+    "title": "杨氏太极炼神十三势第九式高探马",
+    "asset": "assets/videos/044.mp4",
+    "bytes": 36112906,
+    "sha256": "32151e96c9e90ce298decd1f867d7321cfd12de56fbb526d772c14e05018391e",
+    "short_title": "杨氏第九式·高探马",
+    "category": "套路教学",
+    "duration_seconds": 277.84
+  },
+  {
+    "number": 45,
+    "title": "杨氏太极炼神十三势第十式玉女穿梭",
+    "asset": "assets/videos/045.mp4",
+    "bytes": 91038467,
+    "sha256": "00d12f45b422760dbf64094151ed21b2d67c51709a705ba39061b196aec1b7b9",
+    "short_title": "杨氏第十式·玉女穿梭",
+    "category": "专项练习",
+    "duration_seconds": 583.56
+  },
+  {
+    "number": 46,
+    "title": "杨氏太极炼神十三势第十一式倒卷肱",
+    "asset": "assets/videos/046.mp4",
+    "bytes": 76694033,
+    "sha256": "514bcaf29ee5d615363c9edade90744e5f14e0a99882912dfceffec90a0b6953",
+    "short_title": "杨氏第十一式·倒卷肱",
+    "category": "陈式基础",
+    "duration_seconds": 508.04
+  },
+  {
+    "number": 47,
+    "title": "杨氏太极炼神十三势第十二式搬拦捶",
+    "asset": "assets/videos/047.mp4",
+    "bytes": 75247320,
+    "sha256": "b9e4473cee91d656fcc7fcdc3ab2ede3aaea1f410c9c9de81e6905a3a6f82b24",
+    "short_title": "杨氏第十二式·搬拦捶",
+    "category": "陈式基础",
+    "duration_seconds": 489.8
+  },
+  {
+    "number": 48,
+    "title": "杨氏太极炼神十三势第十三式如封四闭",
+    "asset": "assets/videos/048.mp4",
+    "bytes": 60950858,
+    "sha256": "cde4a4bdf6d28c4dc44431d5514a84e16c2eb2bfea5b4f07ec4ffb539d4478c4",
+    "short_title": "杨氏第十三式·如封四闭",
+    "category": "陈式基础",
+    "duration_seconds": 388.88
+  },
+  {
+    "number": 49,
+    "title": "杨氏太极炼神十三势带领练习",
+    "asset": "assets/videos/049.mp4",
+    "bytes": 23248871,
+    "sha256": "86971791187cd88a7456b0b16be8c6d70c2a6fa2231857298ae8c747fe5d3193",
+    "short_title": "杨氏十三势·带练",
+    "category": "套路教学",
+    "duration_seconds": 163.32
+  },
+  {
+    "number": 50,
+    "title": "陈氏太极炼神十三势第一式金刚捣碓",
+    "asset": "assets/videos/050.mp4",
+    "bytes": 121772516,
+    "sha256": "6a08d33c765184b06469d8075cfd059748c9327770bdd0326985434222033f00",
+    "short_title": "陈氏第一式·金刚捣碓",
+    "category": "套路教学",
+    "duration_seconds": 744.44
+  },
+  {
+    "number": 51,
+    "title": "陈氏太极炼神十三势第二式六封四闭",
+    "asset": "assets/videos/051.mp4",
+    "bytes": 96096047,
+    "sha256": "9050e2222c5bbaf3c4fdeb6769b5974c4f5f80a0f28dab628b47fcc1e398d601",
+    "short_title": "陈氏第二式·六封四闭",
+    "category": "陈式基础",
+    "duration_seconds": 663.16
+  },
+  {
+    "number": 52,
+    "title": "陈氏太极炼神十三势第三式护心捶",
+    "asset": "assets/videos/052.mp4",
+    "bytes": 123911717,
+    "sha256": "807cc172d9ddb78dce4ad686546e566bdeb635fdb0a3a6c9405434a03eefdd8d",
+    "short_title": "陈氏第三式·护心捶",
+    "category": "陈式基础",
+    "duration_seconds": 853.12
+  },
+  {
+    "number": 53,
+    "title": "陈氏太极炼神十三势第四式白鹤亮翅",
+    "asset": "assets/videos/053.mp4",
+    "bytes": 60342820,
+    "sha256": "246c5d235faf4117b634f173702903ff6e94eb044f160260a72d651115b2cb54",
+    "short_title": "陈氏第四式·白鹤亮翅",
+    "category": "套路教学",
+    "duration_seconds": 384.08
+  },
+  {
+    "number": 54,
+    "title": "陈氏太极炼神十三势第五式掩手肱捶",
+    "asset": "assets/videos/054.mp4",
+    "bytes": 115710230,
+    "sha256": "d394c88f2ec4198799f8957b3f4749fa111f695efca0423196f09c32823d5dbc",
+    "short_title": "陈氏第五式·掩手肱捶",
+    "category": "零基础",
+    "duration_seconds": 754.04
+  },
+  {
+    "number": 55,
+    "title": "陈氏太极炼神十三势第六式、第七式披身捶、背折靠",
+    "asset": "assets/videos/055.mp4",
+    "bytes": 71067228,
+    "sha256": "1a8af30b18bc5cb927e1e5210ea3374740c5575cf3aa558a8a67e8b02f249705",
+    "short_title": "陈氏第六、七式·披身捶与背折靠",
+    "category": "陈式基础",
+    "duration_seconds": 466.68
+  },
+  {
+    "number": 56,
+    "title": "陈氏太极炼神十三势第八式青龙出水",
+    "asset": "assets/videos/056.mp4",
+    "bytes": 68027779,
+    "sha256": "521d1f113a5cd0e174c023b39c68c096fd66fec0437b635a1487e064c7c8c851",
+    "short_title": "陈氏第八式·青龙出水",
+    "category": "套路教学",
+    "duration_seconds": 429.32
+  },
+  {
+    "number": 57,
+    "title": "陈氏太极炼神十三势第九式斩手",
+    "asset": "assets/videos/057.mp4",
+    "bytes": 42971553,
+    "sha256": "4fe2287c5ebf11419a04353c4332aef7303c034830dc3961484f7d07a0f03480",
+    "short_title": "陈氏第九式·斩手",
+    "category": "专项练习",
+    "duration_seconds": 298.56
+  },
+  {
+    "number": 58,
+    "title": "陈氏太极炼神十三势第十式翻花舞袖",
+    "asset": "assets/videos/058.mp4",
+    "bytes": 58679158,
+    "sha256": "ecf2c33aec2aa2fe0c18228d92dda0253bbd63b6ee5f7bd05dca0f5c5791665b",
+    "short_title": "陈氏第十式·翻花舞袖",
+    "category": "零基础",
+    "duration_seconds": 341.24
+  },
+  {
+    "number": 59,
+    "title": "陈氏太极炼神十三势第十一式云手",
+    "asset": "assets/videos/059.mp4",
+    "bytes": 49859853,
+    "sha256": "9228b08497f4f82c7a288abf4a2f972ba007409971fe5fe76bb013e06d05f284",
+    "short_title": "陈氏第十一式·云手",
+    "category": "陈式基础",
+    "duration_seconds": 327.04
+  },
+  {
+    "number": 60,
+    "title": "陈氏太极炼神十三势第十二式撤步前靠",
+    "asset": "assets/videos/060.mp4",
+    "bytes": 42608458,
+    "sha256": "7a49c09a9f7075817d5bdf25cc3b82976051c663e1df60bafaa5ce2c127235c5",
+    "short_title": "陈氏第十二式·撤步前靠",
+    "category": "零基础",
+    "duration_seconds": 288.56
+  },
+  {
+    "number": 61,
+    "title": "陈氏太极炼神十三势第十三式金刚捣碓",
+    "asset": "assets/videos/061.mp4",
+    "bytes": 50999103,
+    "sha256": "ac8076fa7144e012681b3998dac3db0e6d5ddc9fce035ecac9503637200f99fc",
+    "short_title": "陈氏第十三式·金刚捣碓",
+    "category": "陈式基础",
+    "duration_seconds": 363.4
+  },
+  {
+    "number": 62,
+    "title": "陈氏太极炼神十三势带领练习",
+    "asset": "assets/videos/062.mp4",
+    "bytes": 40785487,
+    "sha256": "e7e7cf44198b8f77871fe49556d37d48de19b9f2ec721dd1688a618b5dd6952b",
+    "short_title": "陈氏十三势·带练",
+    "category": "陈式基础",
+    "duration_seconds": 260.76
+  },
+  {
+    "number": 63,
+    "title": "六合八法功介绍",
+    "asset": "assets/videos/063.mp4",
+    "bytes": 99440883,
+    "sha256": "90b722e6358b58b4026281622981bd2a41edeaf7b921cc4b48c1cc13067beff6",
+    "category": "套路教学",
+    "duration_seconds": 717.8
+  },
+  {
+    "number": 64,
+    "title": "六合八法掤字诀之大掤式",
+    "asset": "assets/videos/064.mp4",
+    "bytes": 40019489,
+    "sha256": "eb51f87e58a8e9ea654ef51997dce01c7f565f84e5a6b786cfbf3d9115c658d1",
+    "category": "零基础",
+    "duration_seconds": 438.68
+  },
+  {
+    "number": 65,
+    "title": "六合八法掤字诀之侧掤式",
+    "asset": "assets/videos/065.mp4",
+    "bytes": 51807573,
+    "sha256": "5e952ae2c376ddd1a6b098a061a26dde1fad038dccdfb93c8941f77673ac335c",
+    "category": "套路教学",
+    "duration_seconds": 491.2
+  },
+  {
+    "number": 66,
+    "title": "六合八法捋字诀之大捋式",
+    "asset": "assets/videos/066.mp4",
+    "bytes": 24987766,
+    "sha256": "57133cc7b136c3121f0fd859255a95862ff9e50ad7178b1db83b677fad87b95b",
+    "category": "专项练习",
+    "duration_seconds": 302.4
+  },
+  {
+    "number": 67,
+    "title": "六合八法捋字诀之转身大捋式",
+    "asset": "assets/videos/067.mp4",
+    "bytes": 56089011,
+    "sha256": "44ff94ec54ee7243f38045645311da505054c70ada616e6b3a7b59c595f9f73b",
+    "short_title": "捋字诀·转身大捋式",
+    "category": "套路教学",
+    "duration_seconds": 372.28
+  },
+  {
+    "number": 68,
+    "title": "六合八法挤字诀之掤挤式",
+    "asset": "assets/videos/068.mp4",
+    "bytes": 110963828,
+    "sha256": "fd7c60bdac39bcc558dd50ac3c1df8c4f3ec348d88dbb2749baa69d06e081cd1",
+    "category": "零基础",
+    "duration_seconds": 753.16
+  },
+  {
+    "number": 69,
+    "title": "六合八法挤字诀之上步前掤挤",
+    "asset": "assets/videos/069.mp4",
+    "bytes": 92939805,
+    "sha256": "8ab3cd3a825798d442c3c095bf477f590286f60c24fe6f39a6e24f9bba82d0b8",
+    "short_title": "挤字诀·上步前掤挤",
+    "category": "套路教学",
+    "duration_seconds": 614.36
+  },
+  {
+    "number": 70,
+    "title": "六合八法按字诀之下按式",
+    "asset": "assets/videos/070.mp4",
+    "bytes": 55704737,
+    "sha256": "1af3892e9ee16060d85843931a300c1402ca914107f650c3907eb6c1da3919ff",
+    "category": "零基础",
+    "duration_seconds": 378.32
+  },
+  {
+    "number": 71,
+    "title": "六合八法按字诀之前按式",
+    "asset": "assets/videos/071.mp4",
+    "bytes": 57750854,
+    "sha256": "4a4da73cde94e600e1fb286a93223c35fc786c060ea8615a9cebc597fa2fa9d2",
+    "category": "陈式基础",
+    "duration_seconds": 378.0
+  },
+  {
+    "number": 72,
+    "title": "六合八法採字诀之前採式",
+    "asset": "assets/videos/072.mp4",
+    "bytes": 53105464,
+    "sha256": "d00d3612867815a52464766e33f07858bc87ada8afc532c4c92007010ad85c9b",
+    "category": "陈式基础",
+    "duration_seconds": 525.4
+  },
+  {
+    "number": 73,
+    "title": "六合八法挒字诀之大挒式",
+    "asset": "assets/videos/073.mp4",
+    "bytes": 63762855,
+    "sha256": "38540824191f997d8e27c207f28db1f43c55d3725a109417319ae95eed8e3b4a",
+    "category": "陈式基础",
+    "duration_seconds": 464.68
+  },
+  {
+    "number": 74,
+    "title": "六合八法肘字诀之压肘式",
+    "asset": "assets/videos/074.mp4",
+    "bytes": 50445740,
+    "sha256": "f2032701a6964473188d373d0f6092bb3a43c630c8f0b0847c2e32aa4f6d9dcd",
+    "category": "零基础",
+    "duration_seconds": 423.8
+  },
+  {
+    "number": 75,
+    "title": "六合八法肘字诀之合肘侧击肘式",
+    "asset": "assets/videos/075.mp4",
+    "bytes": 33752203,
+    "sha256": "13ed76dbfc3b636eb100795cdbf299ecbddf85e05135ca71ca704ed041bd401b",
+    "short_title": "肘字诀·合肘侧击",
+    "category": "专项练习",
+    "duration_seconds": 279.4
+  },
+  {
+    "number": 76,
+    "title": "六合八法靠字诀之野马分鬃靠",
+    "asset": "assets/videos/076.mp4",
+    "bytes": 58700266,
+    "sha256": "cb374db6d663001d31323479f879e3c31a829d1e81f932b89bab47befd6fb68d",
+    "short_title": "靠字诀·野马分鬃",
+    "category": "陈式基础",
+    "duration_seconds": 393.48
+  },
+  {
+    "number": 77,
+    "title": "六合八法靠字诀之肩靠式",
+    "asset": "assets/videos/077.mp4",
+    "bytes": 37945247,
+    "sha256": "ac22d3ea19a8a8ffee665d974a3b836100a39386caccb2125c4baae58dbeb411",
+    "category": "陈式基础",
+    "duration_seconds": 238.64
+  },
+  {
+    "number": 78,
+    "title": "单推手详解",
+    "asset": "assets/videos/078.mp4",
+    "bytes": 51038282,
+    "sha256": "8b8b19a323b0b535c5e536cdc65ea5a1c1f91092ec4255025fe67075fd3426cd",
+    "category": "套路教学",
+    "duration_seconds": 466.6
+  },
+  {
+    "number": 79,
+    "title": "单推手实战技法之掤挤式",
+    "asset": "assets/videos/079.mp4",
+    "bytes": 23066784,
+    "sha256": "495d49a4586da7e6d546d32be015baef0ccce581e1e6e6c80808155e7f800654",
+    "category": "专项练习",
+    "duration_seconds": 231.64
+  },
+  {
+    "number": 80,
+    "title": "单推手实战技法之野马分鬃靠式",
+    "asset": "assets/videos/080.mp4",
+    "bytes": 14072564,
+    "sha256": "e5bc5cc3ad226523ecf7c137ee361b02c3d5d67a54f00c6393eb6ab5c13fda8d",
+    "short_title": "单推手·野马分鬃靠",
+    "category": "陈式基础",
+    "duration_seconds": 134.2
+  },
+  {
+    "number": 81,
+    "title": "单推手化劲技法",
+    "asset": "assets/videos/081.mp4",
+    "bytes": 25486546,
+    "sha256": "e35a6e84537204cc72c887b5edca335fec6a7539618aa5536394a514b6a451ff",
+    "category": "套路教学",
+    "duration_seconds": 206.64
+  },
+  {
+    "number": 82,
+    "title": "粘连黏随推手技法详解",
+    "asset": "assets/videos/082.mp4",
+    "bytes": 26817359,
+    "sha256": "a76900980be420401c7b3b800d5d71e5ece3e60b02e5f9ebfdccefe0c729bbd0",
+    "category": "零基础",
+    "duration_seconds": 206.52
+  },
+  {
+    "number": 83,
+    "title": "粘连黏随推手实战技法演练之大捋式",
+    "asset": "assets/videos/083.mp4",
+    "bytes": 20928823,
+    "sha256": "2ab9de7b7aa7c15fc91e8c4be34b1406be3d587c299eb38ff08d2f86cfdd78d3",
+    "short_title": "推手黏随·大捋式",
+    "category": "专项练习",
+    "duration_seconds": 146.04
+  },
+  {
+    "number": 84,
+    "title": "丹道修行路径与境界划分",
+    "asset": "assets/videos/084.mp4",
+    "bytes": 29416103,
+    "sha256": "a04f4b03a444a8bd2ad2c9dc517b9870ef04d1d50352bd9a032b7d4b3f7013c1",
+    "category": "专项练习",
+    "duration_seconds": 327.4
+  },
+  {
+    "number": 91,
+    "title": "连贯练习 1 · 缠丝与开肩开胯",
+    "short_title": "连贯练习 1 · 缠丝与开肩开胯",
+    "asset": "assets/videos/091.mp4",
+    "bytes": 181033696,
+    "sha256": "004d7c7dc90a46ab27d780f66f9136a1e31b53f8277c7686abfc4cd6fc4aaa6e",
+    "category": "专项练习",
+    "duration_seconds": 639.6,
+    "source_courses": [
+      "008",
+      "009",
+      "010",
+      "011",
+      "012",
+      "013",
+      "014",
+      "015",
+      "016",
+      "017"
+    ]
+  },
+  {
+    "number": 92,
+    "title": "连贯练习 2 · 松腰松踝与内功",
+    "short_title": "连贯练习 2 · 松腰松踝与内功",
+    "asset": "assets/videos/092.mp4",
+    "bytes": 191130573,
+    "sha256": "39a9cd7267a34f878606623fe389c66dd6bba31f5f2dbc63cfdcd8028634e7d6",
+    "category": "专项练习",
+    "duration_seconds": 674.92,
+    "source_courses": [
+      "018",
+      "019",
+      "020",
+      "021",
+      "022",
+      "030",
+      "031",
+      "032",
+      "035",
+      "036"
+    ]
+  },
+  {
+    "number": 93,
+    "title": "连贯练习 3 · 杨氏动作",
+    "short_title": "连贯练习 3 · 杨氏动作",
+    "asset": "assets/videos/093.mp4",
+    "bytes": 85753117,
+    "sha256": "9cb0f91f85f3e2880e346c6b1347c6b596b2210ee75d7895b17c4f26ca581ec7",
+    "category": "专项练习",
+    "duration_seconds": 303.16,
+    "source_courses": [
+      "037",
+      "038",
+      "039",
+      "040",
+      "041",
+      "042",
+      "043",
+      "044",
+      "045",
+      "046"
+    ]
+  },
+  {
+    "number": 94,
+    "title": "连贯练习 4 · 杨氏、陈氏与六合八法",
+    "short_title": "连贯练习 4 · 杨氏、陈氏与六合八法",
+    "asset": "assets/videos/094.mp4",
+    "bytes": 78172211,
+    "sha256": "bf17c8fd849e9063b5427718f91bf514a93581af8282aa1b64adc5a357a2d328",
+    "category": "专项练习",
+    "duration_seconds": 276.16,
+    "source_courses": [
+      "047",
+      "048",
+      "051",
+      "055",
+      "060",
+      "064",
+      "065",
+      "068",
+      "070",
+      "073"
+    ]
+  },
+  {
+    "number": 95,
+    "title": "连贯练习 5 · 补充动作一",
+    "short_title": "连贯练习 5 · 补充动作一",
+    "asset": "assets/videos/095.mp4",
+    "bytes": 95724867,
+    "sha256": "cac30f5b5f3fee682a83e315661cb8cadd1b07e8de6e5ea2e92971f5fde5d20c",
+    "category": "专项练习",
+    "duration_seconds": 338.112,
+    "source_courses": [
+      "028",
+      "050",
+      "056",
+      "057",
+      "061",
+      "066",
+      "069",
+      "072",
+      "074",
+      "076"
+    ]
+  },
+  {
+    "number": 96,
+    "title": "连贯练习 6 · 补充动作二",
+    "short_title": "连贯练习 6 · 补充动作二",
+    "asset": "assets/videos/096.mp4",
+    "bytes": 96563834,
+    "sha256": "9294af9e4ece0e6a15b0e991cd8e3ab4391707591685639a8e27294b32b6aca7",
+    "category": "专项练习",
+    "duration_seconds": 341.16,
+    "source_courses": [
+      "027",
+      "029",
+      "052",
+      "053",
+      "054",
+      "058",
+      "059",
+      "067",
+      "071",
+      "077"
+    ]
+  },
+  {
+    "number": 97,
+    "title": "连贯练习 7 · 杨氏与陈氏整套练习",
+    "short_title": "连贯练习 7 · 杨氏与陈氏整套练习",
+    "asset": "assets/videos/097.mp4",
+    "bytes": 109993983,
+    "sha256": "1658f54875b5a62cf2e3d8ae6c3b4575ccc2198e7636b8055724b0980b313221",
+    "category": "专项练习",
+    "duration_seconds": 390.12,
+    "source_courses": [
+      "049",
+      "062"
+    ]
+  }
+]

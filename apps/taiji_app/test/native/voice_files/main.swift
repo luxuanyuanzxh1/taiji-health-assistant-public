@@ -1,0 +1,16 @@
+import Foundation
+let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
+let owned=root.appendingPathComponent("TaijiVoiceRecordings"), other=root.appendingPathComponent("unrelated.wav"), legacy=root.appendingPathComponent("taiji-voice-old.wav")
+try FileManager.default.createDirectory(at:owned,withIntermediateDirectories:true)
+for file in [owned.appendingPathComponent("crashed.wav"),other,legacy] {try Data([1]).write(to:file)}
+let files=VoiceRecordingFiles(root:root)
+try files.cleanup()
+precondition(FileManager.default.fileExists(atPath:other.path))
+precondition(!FileManager.default.fileExists(atPath:legacy.path))
+let remaining=try FileManager.default.contentsOfDirectory(atPath:owned.path)
+precondition(remaining.isEmpty)
+let new=try files.create();try Data([2]).write(to:new)
+try VoiceRecordingFiles(root:root).cleanup()
+precondition(!FileManager.default.fileExists(atPath:new.path))
+print("PASS crash restart cleanup and clear own recordings only")

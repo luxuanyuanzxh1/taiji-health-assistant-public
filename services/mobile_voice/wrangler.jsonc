@@ -1,0 +1,11 @@
+{
+  "name": "taiji-voice-example",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-04",
+  "workers_dev": true,
+  "compatibility_flags": ["enable_request_signal"],
+  "vars": {"TRIAL_BUDGET_ENABLED":"false"},
+  "observability": {"enabled": false},
+  "durable_objects": {"bindings": [{"name": "VOICE_BUDGET", "class_name": "VoiceBudget"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["VoiceBudget"]}]
+}

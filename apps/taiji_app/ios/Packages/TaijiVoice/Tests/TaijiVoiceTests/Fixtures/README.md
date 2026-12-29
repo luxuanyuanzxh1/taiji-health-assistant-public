@@ -1,0 +1,1 @@
+Synthetic, non-private Mandarin phrase generated locally with the installed Apple Tingting system voice on 2026-11-06. No microphone, cloud service, or user data used. Phrase: 你好，我们一起慢慢练习太极，放松肩膀，自然呼吸。
