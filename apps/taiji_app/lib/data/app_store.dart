@@ -11,6 +11,7 @@ import '../domain/training_plan.dart';
 import '../domain/voice_actions.dart';
 import 'apple_bridge.dart';
 import 'health_import.dart';
+import 'record_history.dart';
 
 part 'fitness_store.dart';
 part 'automation_store.dart';
@@ -157,11 +158,11 @@ class AppStore extends ChangeNotifier {
       final next = _copy(_data);
       final replacedDates = batch.windows.map((w) => w['date']).toSet();
       next['days'] = [
-        ...days
-            .where((d) => !replacedDates.contains(d.toJson()['date']))
+        ..._maps('days')
+            .where((d) => !replacedDates.contains(d['date']))
             .map(
               (d) => {
-                ...d.toJson(),
+                ...d,
                 'record_kind': 'historical_snapshot',
                 'revision_status': 'not_reconciled',
               },
@@ -204,7 +205,7 @@ class AppStore extends ChangeNotifier {
         sleepGoalMinutes: goal,
       );
       next['snapshots'] = [
-        ...snapshots,
+        ..._maps('snapshots'),
         {...state.toJson(), 'goal_minutes': goal},
       ];
       // Once dispatched, the native transaction may already have committed.
@@ -264,14 +265,13 @@ class AppStore extends ChangeNotifier {
   String? _originalStart;
   TrainingSession? get active => _active;
   int? get goal => _data['goal'] as int?;
-  List<HealthDay> get days => (_data['days'] as List? ?? [])
-      .map((e) => HealthDay.fromJson(Map<String, dynamic>.from(e as Map)))
-      .toList();
+  RecordHistory get _history => RecordHistory(_data);
+  List<HealthDay> get days => _history.days.map(HealthDay.fromJson).toList();
   List<Map<String, dynamic>> get goalVersions => _maps('goalVersions');
-  List<Map<String, dynamic>> get sessions => _maps('sessions');
+  List<Map<String, dynamic>> get sessions => _history.sessions;
   Map<String, dynamic> get activeScoreSummary => _scores.summary;
-  List<Map<String, dynamic>> get snapshots => _maps('snapshots');
-  List<Map<String, dynamic>> get chat => _maps('chat');
+  List<Map<String, dynamic>> get snapshots => _history.snapshots;
+  List<Map<String, dynamic>> get chat => _history.chat;
 
   Set<int> courseNumbers({required bool favorites}) => Set<int>.from(
     _data[favorites ? 'favoriteCourses' : 'practiceCourses'] as List? ??
@@ -498,7 +498,7 @@ class AppStore extends ChangeNotifier {
   }
 
   void _addSnapshot() => _data['snapshots'] = [
-    ...snapshots,
+    ..._maps('snapshots'),
     {...snapshot.toJson(), 'goal_minutes': goal},
   ];
   Future<bool> selectPlan(String plan) => _commit(
@@ -548,7 +548,10 @@ class AppStore extends ChangeNotifier {
       busy || _trainingStarting || _finishing || _stoppingCapture != null;
   Duration get confirmedTrainingDuration =>
       Duration(milliseconds: _confirmedTrainingMs);
-  String? get resultSessionId => _data['lastFinishedSession'] as String?;
+  String? get resultSessionId {
+    final id = _data['lastFinishedSession'] as String?;
+    return id != null && sessions.any((row) => row['id'] == id) ? id : null;
+  }
 
   void cancelPendingTraining() {
     _trainingGeneration++;
@@ -865,7 +868,7 @@ class AppStore extends ChangeNotifier {
       final saved = await _commit(() {
         _data['lastFinishedSession'] = row['id'];
         _data['sessions'] = [
-          ...sessions.where((s) => s['id'] != row['id']),
+          ..._maps('sessions').where((s) => s['id'] != row['id']),
           row,
         ];
         if (fitnessEnabled) {
@@ -974,7 +977,7 @@ class AppStore extends ChangeNotifier {
   void _saveActive() {
     if (_active == null) return;
     _data['sessions'] = [
-      ...sessions.where((e) => e['id'] != _active!.id),
+      ..._maps('sessions').where((e) => e['id'] != _active!.id),
       _activeRow(),
     ];
   }
@@ -1057,7 +1060,7 @@ class AppStore extends ChangeNotifier {
       if (cancellation.cancelled || !_appActive || _disposed) return false;
       final saved = await _commit(() {
         _data['chat'] = [
-          ...chat,
+          ..._maps('chat'),
           {'id': _newChatId(), 'role': 'user', 'text': input},
           {
             'id': _newChatId(),
@@ -1153,7 +1156,7 @@ class AppStore extends ChangeNotifier {
     'source': snapshot.source,
     'zone': snapshot.zone,
     'exported_at': clock().toUtc().toIso8601String(),
-    'state': _data,
+    'state': _history.export(),
   };
   // Web bit shifts are 32-bit, so the random bound must remain a literal.
   String _newChatId() =>

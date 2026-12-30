@@ -13,12 +13,14 @@ class ReportHistory extends StatelessWidget {
     required this.today,
     required this.saved,
     required this.current,
+    required this.preview,
   });
 
   final int period;
   final DateTime start, end, today;
   final Map<DateTime, Map<String, dynamic>> saved;
   final StateSnapshot? current;
+  final bool preview;
 
   bool _isLive(DateTime day) => day == today && current != null;
 
@@ -34,7 +36,7 @@ class ReportHistory extends StatelessWidget {
     final state = _state(day);
     final snapshot = saved[day];
     final text = state == null
-        ? (_isLive(day) ? '坤' : '— · 暂不定态')
+        ? (preview && _isLive(day) ? '坤' : '— · 暂不定态')
         : '${state.chineseName} · ${state.label}';
     final String detail;
     if (_isLive(day)) {
@@ -81,7 +83,8 @@ class ReportHistory extends StatelessWidget {
   Widget _day(BuildContext context, DateTime day, double width) {
     final state = _state(day);
     final selected = day == today;
-    final displayState = state ?? (_isLive(day) ? EightState.kun : null);
+    final displayState =
+        state ?? (preview && _isLive(day) ? EightState.kun : null);
     final symbol = displayState?.chineseName ?? '—';
     return SizedBox(
       width: width,

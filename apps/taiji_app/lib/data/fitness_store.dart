@@ -1,17 +1,18 @@
 part of 'app_store.dart';
 
 extension FitnessStore on AppStore {
-  bool get fitnessEnabled => _data['fitnessEnabled'] == true;
+  bool get fitnessEnabled =>
+      _data['fitnessEnabled'] == true ||
+      (!loadFailed &&
+          (fitnessCourses.isNotEmpty ||
+              sessions.any((row) => row['course_id'] != null)));
   bool get personalizationEnabled => _data['personalizationEnabled'] == true;
-  PersonalMemory get personalMemory => PersonalMemory.fromJson(
-    _data['personalMemory'] == null
-        ? null
-        : Map<String, dynamic>.from(_data['personalMemory'] as Map),
-  );
+  PersonalMemory get personalMemory =>
+      PersonalMemory.fromJson(_history.memory('personalMemory'));
   String get personalMemoryMarkdown => personalMemory.markdown;
-  List<HealthDay> get reportDays =>
-      fitnessEnabled ? FitnessKnowledge.unifiedDays(days) : days;
-  FitnessKnowledge get fitnessKnowledge => FitnessKnowledge(_data, clock());
+  List<HealthDay> get reportDays => days;
+  FitnessKnowledge get fitnessKnowledge =>
+      FitnessKnowledge({'sessions': sessions}, clock());
   Set<String> get _aiRecordIds =>
       (_data['aiRecordIds'] as List? ?? []).cast<String>().toSet();
   List<HealthDay> get _aiDays {
@@ -22,30 +23,15 @@ extension FitnessStore on AppStore {
   List<Map<String, dynamic>> get _aiSessions =>
       sessions.where((r) => _aiRecordIds.contains(r['id'])).toList();
   Map<String, dynamic>? fitnessReport(String key) {
-    final row = (_data['fitnessReports'] as Map?)?[key];
+    final row = _history.reports[key];
     return row is Map ? Map<String, dynamic>.from(row) : null;
   }
 
   Future<bool> configureFitness(List<Map<String, dynamic>> courses) async {
-    fitnessCourses = courses;
     if (!_allowWrite()) return false;
-    if (!fitnessEnabled && courses.isNotEmpty) {
-      try {
-        if (persistence case final FitnessPersistence disk) {
-          await disk.prepareRecordImport();
-        }
-        final next = FitnessImport.merge(_data, clock(), courses);
-        if (!await _commit(() => _data = next)) return false;
-      } catch (_) {
-        fitnessError = '记录合并前的备份未通过，已有数据保留。请重新打开后重试。';
-        _fitnessChanged();
-        return false;
-      }
-    }
-    if (fitnessEnabled) {
-      await _writeMemoryFile();
-      _scheduleFitnessWork();
-    }
+    // Availability is not evidence of a workout or consent to personalization.
+    fitnessCourses = courses;
+    if (fitnessEnabled) _scheduleFitnessWork();
     return fitnessEnabled;
   }
 
@@ -195,11 +181,9 @@ extension FitnessStore on AppStore {
 
   Future<bool> restorePersonalMemory() async {
     await _pauseKnowledgeWork();
-    final previous = _data['previousMemory'];
-    if (previous is! Map) return false;
-    return _saveMemory(
-      PersonalMemory.fromJson(Map<String, dynamic>.from(previous)),
-    );
+    final previous = _history.memory('previousMemory');
+    if (previous == null) return false;
+    return _saveMemory(PersonalMemory.fromJson(previous));
   }
 
   Future<bool> _saveMemory(PersonalMemory memory) async {
@@ -316,7 +300,7 @@ extension FitnessStore on AppStore {
     Map<String, dynamic> row, {
     bool background = false,
   }) async {
-    if (!_aiRecordIds.contains(row['id'])) {
+    if (!_history.isSession(row) || !_aiRecordIds.contains(row['id'])) {
       fitnessError = '这条记录尚未允许发送给 AI，本机记录仍可查看。';
       _fitnessChanged();
       return false;
@@ -328,16 +312,25 @@ extension FitnessStore on AppStore {
     );
   }
 
-  String healthReportContext(DateTime start, DateTime end) => jsonEncode(
-    FitnessKnowledge.periodSummary(_aiDays, _aiSessions, start, end),
-  );
-  Future<bool> generateHealthReport(
-    DateTime start,
-    DateTime end,
-  ) => _requestReport(
-    'health:${start.toIso8601String().substring(0, 10)}:${end.toIso8601String().substring(0, 10)}',
-    healthReportContext(start, end),
-  );
+  Map<String, dynamic> _healthFacts(DateTime start, DateTime end) =>
+      FitnessKnowledge.periodSummary(_aiDays, _aiSessions, start, end);
+
+  String healthReportContext(DateTime start, DateTime end) =>
+      jsonEncode(_healthFacts(start, end));
+
+  Future<bool> generateHealthReport(DateTime start, DateTime end) async {
+    final facts = _healthFacts(start, end);
+    if (facts['health_days'] == 0 && facts['training_count'] == 0) {
+      fitnessError = '本期间没有可用于评估的已授权记录。';
+      _fitnessChanged();
+      return false;
+    }
+    return _requestReport(
+      'health:${start.toIso8601String().substring(0, 10)}:${end.toIso8601String().substring(0, 10)}',
+      jsonEncode(facts),
+    );
+  }
+
   Future<bool> _requestReport(
     String key,
     String context, {
@@ -394,6 +387,7 @@ extension FitnessStore on AppStore {
           ...(_data['fitnessReports'] as Map? ?? {}),
           key: {
             'text': answer.text,
+            'recorded_only': true,
             'context': context,
             'generated_at': clock().toUtc().toIso8601String(),
             'provider': 'MiniMax 国内官方',
@@ -415,7 +409,7 @@ extension FitnessStore on AppStore {
     final previousReports = Map<String, dynamic>.from(
       jsonDecode(_data['memoryReportRevision'] as String? ?? '{}') as Map,
     );
-    final reports = (_data['fitnessReports'] as Map? ?? {}).entries
+    final reports = _history.reports.entries
         .where((e) => previousReports[e.key] != e.value['generated_at'])
         .take(2)
         .toList();

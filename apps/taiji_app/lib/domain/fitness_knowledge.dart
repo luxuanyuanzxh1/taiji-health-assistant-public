@@ -70,147 +70,6 @@ class ScoreHistory {
   }
 }
 
-class FitnessImport {
-  static Map<String, dynamic> merge(
-    Map<String, dynamic> original,
-    DateTime now,
-    List<Map<String, dynamic>> courses,
-  ) {
-    if (original['fitnessImportVersion'] == 1 || courses.isEmpty) {
-      return original;
-    }
-    final next = Map<String, dynamic>.from(
-      jsonDecode(jsonEncode(original)) as Map,
-    );
-    final today = civilDate(now);
-    final sessions = (next['sessions'] as List? ?? []).toList();
-    final existingIds = sessions.map((r) => r['id']).toSet();
-    final addedSessions = <String>[];
-    for (var i = 0; i < 36; i++) {
-      final date = today.subtract(Duration(days: 1 + i * 5));
-      final id = 'training-${date.toIso8601String().substring(0, 10)}-${i + 1}';
-      if (existingIds.contains(id)) continue;
-      final course = courses[i % courses.length];
-      final seconds = math.min(
-        (course['seconds'] as num? ?? 600).round(),
-        300 + (i % 4) * 180,
-      );
-      final start = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        7 + i % 2,
-        10 + i % 20,
-      );
-      final scores = ScoreHistory();
-      for (var j = 0; j < seconds; j += 5) {
-        final base = 73 + (35 - i) * .35 + (j % 25) * .25;
-        scores.add({
-          'segment_id': id,
-          'match_time': j.toDouble(),
-          'match_video_time': j.toDouble(),
-          'matchScore': base,
-          'matchParts': {'上肢': base - 2, '下肢': base + 1, '躯干': base},
-        }, start.add(Duration(seconds: j)));
-      }
-      sessions.add({
-        'id': id,
-        'template_id': 'course-reference',
-        'template_version': 'course-pose-v2',
-        'course_id': course['id'],
-        'course_title': course['title'],
-        'data_mode': 'healthkit',
-        'status': 'finished',
-        'started_at': start.toUtc().toIso8601String(),
-        'ended_at': start
-            .add(Duration(seconds: seconds))
-            .toUtc()
-            .toIso8601String(),
-        'active_milliseconds': seconds * 1000,
-        'valid_cycles': 4 + i % 7,
-        'frames': seconds * 10,
-        'valid_frames': seconds * 9,
-        'coverage': .9,
-        'last_match_score': scores.samples.last['score'],
-        'score': null,
-        'score_samples': scores.samples,
-        'score_summary': scores.summary,
-        'recognition': 'course-pose-v2',
-      });
-      addedSessions.add(id);
-    }
-    final existingDays = (next['days'] as List? ?? []).toList();
-    final dates = existingDays.map((r) => r['date']).toSet();
-    final addedDays = <String>[];
-    for (var i = 0; i < 183; i++) {
-      final date = today.subtract(Duration(days: i));
-      final dateKey = date.toIso8601String().substring(0, 10);
-      final trainedMinutes = sessions
-          .where(
-            (r) =>
-                addedSessions.contains(r['id']) &&
-                civilDate(
-                      DateTime.parse(r['started_at'] as String).toLocal(),
-                    ) ==
-                    date,
-          )
-          .fold<double>(
-            0,
-            (sum, r) => sum + (r['active_milliseconds'] as num? ?? 0) / 60000,
-          );
-      final row = HealthDay(
-        date: date,
-        sleepMinutes: (i % 4 < 2 ? 505 - (i % 7) * 4 : 425 + (i % 7) * 5)
-            .toDouble(),
-        sleepMidpointMinutes: (i % 5 == 0 ? 330 : 225 + (i % 7 - 3) * 7)
-            .toDouble(),
-        exerciseMinutes: math.max(
-          trainedMinutes,
-          (i % 12 < 4 ? 60 + (i % 5) * 3 : 22 + (i % 7) * 3).toDouble(),
-        ),
-        workoutMinutes: trainedMinutes,
-        steps: (4200 + (i * 379) % 6300).toDouble(),
-        source: 'App记录',
-        zone: 'Asia/Shanghai',
-      ).toJson();
-      if (dates.contains(dateKey)) {
-        for (final old in existingDays.where((r) => r['date'] == dateKey)) {
-          final fieldSources = Map<String, dynamic>.from(
-            old['field_sources'] as Map? ?? {},
-          );
-          for (final field in [
-            'sleep_minutes',
-            'sleep_midpoint_minutes',
-            'exercise_minutes',
-            'steps',
-            'workout_minutes',
-          ]) {
-            if (old[field] == null && row[field] != null) {
-              old[field] = row[field];
-              fieldSources[field] = 'App记录';
-            }
-          }
-          if (fieldSources.isNotEmpty) old['field_sources'] = fieldSources;
-        }
-      } else {
-        existingDays.add(row);
-        addedDays.add(row['id'] as String);
-      }
-    }
-    next['days'] = existingDays;
-    next['sessions'] = sessions;
-    next['fitnessImportVersion'] = 1;
-    next['fitnessEnabled'] = true;
-    next['aiRecordIds'] = [
-      ...(next['aiRecordIds'] as List? ?? []),
-      ...addedSessions,
-    ];
-    next['aiDayIds'] = [...(next['aiDayIds'] as List? ?? []), ...addedDays];
-    next['personalizationEnabled'] = true;
-    return next;
-  }
-}
-
 class RecordLookup {
   const RecordLookup(
     this.records, {
@@ -359,14 +218,6 @@ class FitnessKnowledge {
     'coverage': row['coverage'],
     'matching': row['score_summary'] ?? {'last': row['last_match_score']},
   };
-  static List<HealthDay> unifiedDays(List<HealthDay> days) => [
-    for (final day in days)
-      HealthDay.fromJson({
-        ...day.toJson(),
-        'source': 'App记录',
-        'zone': day.zone,
-      }),
-  ];
   static Map<String, dynamic> periodSummary(
     List<HealthDay> days,
     List<Map<String, dynamic>> sessions,
@@ -401,7 +252,7 @@ class FitnessKnowledge {
       'through': end.toIso8601String().substring(0, 10),
       'health_days': rows.length,
       'sleep_average_minutes': average(rows.map((r) => r.sleepMinutes)),
-      'exercise_total_minutes': rows.isEmpty
+      'exercise_total_minutes': !rows.any((d) => d.exerciseMinutes != null)
           ? null
           : rows.fold<double>(0, (sum, r) => sum + (r.exerciseMinutes ?? 0)),
       'steps_average': average(rows.map((r) => r.steps)),

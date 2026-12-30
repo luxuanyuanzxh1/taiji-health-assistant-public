@@ -14,6 +14,7 @@ import 'app_flow_test.dart' show MemoryPersistence;
 import 'daily_controller_test.dart' show TestBridge;
 import 'course_library_test.dart' show CourseBridge;
 import 'course_media_fixture.dart';
+import 'fixtures/recorded_workouts.dart';
 
 void main() {
   final captureKey = GlobalKey();
@@ -61,10 +62,10 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
-      final store = AppStore(
-        MemoryPersistence(),
-        clock: () => DateTime(2026, 11, 6, 10),
-      );
+      final now = DateTime(2026, 11, 6, 10);
+      final disk = MemoryPersistence()
+        ..values['healthkit'] = recordedWorkouts(now);
+      final store = AppStore(disk, clock: () => now);
       await store.initialize();
       await store.configureFitness([
         {'id': '001', 'title': '起势基础', 'group': '零基础', 'seconds': 600},
@@ -90,7 +91,7 @@ void main() {
       );
       await t.pumpAndSettle();
       final sleep = t.widget<Text>(find.byKey(const Key('sleep-average'))).data;
-      expect(sleep, isNot('—'));
+      expect(sleep, '6小时51分');
       await t.scrollUntilVisible(
         find.text('AI 健康评估与建议'),
         300,
@@ -98,7 +99,7 @@ void main() {
       );
       expect(find.text('虚拟记录'), findsNothing);
       await capture(t, 'report-bottom');
-      expect(store.days.length, 183);
+      expect(store.days, hasLength(1));
       await t.pumpWidget(
         MaterialApp(
           theme: ThemeData(fontFamily: 'PingFang SC'),

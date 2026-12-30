@@ -42,42 +42,39 @@ void main() {
       store.dispose();
     },
   );
-  testWidgets(
-    'today shows an explicitly provisional placeholder without records',
-    (t) async {
-      final store = AppStore(MemoryPersistence());
-      await store.initialize();
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(
-            AppleBridge.channel,
-            (call) async => {
-              'status': 'ok',
-              'message': '',
-              'data': <String, Object?>{},
-            },
-          );
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: FeaturePage(
-              route: 'today',
-              store: store,
-              bridge: AppleBridge(),
-              open: (_) async {},
-              start: () async {},
-            ),
+  testWidgets('today leaves the state undecided without records', (t) async {
+    final store = AppStore(MemoryPersistence());
+    await store.initialize();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          AppleBridge.channel,
+          (call) async => {
+            'status': 'ok',
+            'message': '',
+            'data': <String, Object?>{},
+          },
+        );
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FeaturePage(
+            route: 'today',
+            store: store,
+            bridge: AppleBridge(),
+            open: (_) async {},
+            start: () async {},
           ),
         ),
-      );
-      await t.pumpAndSettle();
-      expect(find.text('坤 · 暂定（资料不足） · 查看依据'), findsOneWidget);
-      expect(store.snapshot.state, isNull);
-      expect(store.recommendedPlan, 'rest');
-      store.dispose();
-    },
-  );
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('资料不足 · 暂不定态 · 查看依据'), findsOneWidget);
+    expect(store.snapshot.state, isNull);
+    expect(store.recommendedPlan, 'rest');
+    store.dispose();
+  });
   testWidgets(
-    'health report shows the provisional state without fabricating a result',
+    'ordinary reports show no invented state and presentation keeps its marked example',
     (t) async {
       final store = AppStore(MemoryPersistence());
       await store.initialize();
@@ -104,7 +101,9 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text('坤'), findsWidgets);
+      const demo = bool.fromEnvironment('TAIJI_PRESENTATION');
+      expect(find.text('坤'), demo ? findsWidgets : findsNothing);
+      expect(find.text('暂不定态'), demo ? findsNothing : findsOneWidget);
       expect(find.textContaining('资料不足'), findsNothing);
       expect(find.textContaining('占位'), findsNothing);
       expect(store.snapshot.state, isNull);
@@ -112,14 +111,14 @@ void main() {
       final today = find.byKey(ValueKey('history-day-$date'));
       await t.ensureVisible(today);
       expect(
-        find.descendant(of: today, matching: find.text('坤')),
+        find.descendant(of: today, matching: find.text(demo ? '坤' : '—')),
         findsOneWidget,
       );
       await t.tap(today);
       await t.pumpAndSettle();
       expect(
         t.widget<Text>(find.byKey(const Key('report-day-state'))).data,
-        '坤',
+        demo ? '坤' : '— · 暂不定态',
       );
       expect(store.snapshot.state, isNull);
       store.dispose();

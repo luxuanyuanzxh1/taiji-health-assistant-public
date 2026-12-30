@@ -4,74 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taiji_app/domain/fitness_knowledge.dart';
 import 'package:taiji_app/domain/health.dart';
 
+import 'fixtures/recorded_workouts.dart';
+
 void main() {
   final now = DateTime(2026, 11, 6, 10);
-  const courses = [
-    {'id': '001', 'title': '起势基础', 'group': '零基础', 'seconds': 600},
-    {'id': '002', 'title': '放松练习', 'group': '专项练习', 'seconds': 900},
-  ];
-  test(
-    'unified import preserves existing records, is durable and idempotent',
-    () {
-      final original = {
-        'days': [
-          {
-            'id': 'old',
-            'date': '2026-11-06',
-            'sleep_minutes': 411,
-            'source': 'watch',
-            'zone': 'Asia/Shanghai',
-            'data_mode': 'healthkit',
-          },
-        ],
-        'sessions': [
-          {'id': 'old-training', 'status': 'finished'},
-        ],
-        'chat': [
-          {'role': 'user', 'text': 'keep'},
-        ],
-        'favoriteCourses': [2],
-      };
-      final merged = FitnessImport.merge(original, now, courses);
-      expect((merged['days'] as List).length, 183);
-      expect(
-        (merged['days'] as List)
-            .where((r) => r['date'] == '2026-11-06')
-            .single['sleep_minutes'],
-        411,
-      );
-      final retained = (merged['days'] as List)
-          .where((r) => r['id'] == 'old')
-          .single;
-      expect(retained['exercise_minutes'], isNotNull);
-      expect(retained['source'], 'watch');
-      expect(retained['field_sources']['exercise_minutes'], 'App记录');
-      expect(
-        HealthDay.fromJson(Map<String, dynamic>.from(retained))
-            .toJson()['field_sources'],
-        retained['field_sources'],
-      );
-      expect((merged['sessions'] as List).length, 37);
-      expect(merged['chat'], original['chat']);
-      expect(merged['favoriteCourses'], [2]);
-      expect(jsonEncode(original), isNot(contains('fitnessImportVersion')));
-      expect(
-        FitnessImport.merge(merged, now.add(const Duration(days: 1)), courses),
-        merged,
-      );
-      final fresh = FitnessImport.merge({}, now, courses);
-      final knowledge = FitnessKnowledge(fresh, now);
-      expect(knowledge.lookup('上次训练的分数').records, hasLength(1));
-      expect(knowledge.lookup('2099-01-01的训练').records, isEmpty);
-      expect(
-        knowledge
-            .lookup('起势基础的记录')
-            .records
-            .every((r) => r['course_id'] == '001'),
-        true,
-      );
-    },
-  );
+  test('queries refer only to supplied workouts', () {
+    final knowledge = FitnessKnowledge(recordedWorkouts(now), now);
+    expect(knowledge.lookup('上次训练的分数').records, hasLength(1));
+    expect(knowledge.lookup('2099-01-01的训练').records, isEmpty);
+    expect(
+      knowledge.lookup('起势基础的记录').records.every((r) => r['course_id'] == '001'),
+      true,
+    );
+  });
   test(
     'score samples deduplicate observation IDs but retain equal new scores',
     () {
@@ -106,7 +51,7 @@ void main() {
   test(
     'date scope and course scope intersect and missing records stay missing',
     () {
-      final data = FitnessImport.merge({}, now, courses);
+      final data = recordedWorkouts(now);
       final k = FitnessKnowledge(data, now);
       expect(
         k
@@ -173,7 +118,7 @@ void main() {
     },
   );
   test('unknown courses and previous week never return unrelated history', () {
-    final k = FitnessKnowledge(FitnessImport.merge({}, now, courses), now);
+    final k = FitnessKnowledge(recordedWorkouts(now), now);
     expect(k.lookup('上次八段锦训练的分数').records, isEmpty);
     final lastWeek = k.lookup('上周训练记录').records;
     expect(lastWeek, isNotEmpty);
@@ -186,31 +131,17 @@ void main() {
       true,
     );
   });
-  test('import uses civil dates without deriving allowed summaries from old training', () {
-    final data = FitnessImport.merge(
-      {
-        'sessions': [
-          {
-            'id': 'old-private',
-            'status': 'finished',
-            'started_at': now.toUtc().toIso8601String(),
-            'active_milliseconds': 7200000,
-          },
-        ],
-      },
-      now,
-      courses,
+  test('missing exercise is not a measurement of zero', () {
+    final day = HealthDay(
+      date: now,
+      sleepMinutes: 411,
+      source: 'watch',
+      zone: 'UTC',
     );
-    final today = (data['days'] as List)
-        .where((r) => r['date'] == '2026-11-06')
-        .single;
-    expect(today['workout_minutes'], 0);
-    expect(today['exercise_minutes'], lessThan(120));
-    final yesterday = (data['days'] as List)
-        .where((r) => r['date'] == '2026-11-05')
-        .single;
-    expect(yesterday['workout_minutes'], 5);
-    expect(data['aiRecordIds'], isNot(contains('old-private')));
+    final facts = FitnessKnowledge.periodSummary([day], [], now, now);
+    expect(facts['exercise_total_minutes'], isNull);
+    expect(facts['sleep_average_minutes'], 411);
+    expect(facts['training_count'], 0);
   });
   test('forgetting blocks a retired source with a different model key', () {
     final memory = PersonalMemory.empty();

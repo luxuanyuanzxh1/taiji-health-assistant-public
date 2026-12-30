@@ -24,7 +24,9 @@ void main() {
     expect(store.goal, isNull);
     await t.tap(find.byKey(const Key('tab-records')));
     await t.pumpAndSettle();
-    expect(find.text('坤'), findsWidgets);
+    const demo = bool.fromEnvironment('TAIJI_PRESENTATION');
+    expect(find.text(demo ? '坤' : '暂不定态'), findsWidgets);
+    expect(store.snapshots, isEmpty);
     expect(store.snapshot.state, isNull);
   });
   testWidgets('375-point width and large text keeps all tabs operable', (

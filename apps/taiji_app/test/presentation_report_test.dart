@@ -200,31 +200,105 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets(
-    'startup opens a read-only preview without importing available courses',
-    (t) async {
-      final media = CourseMediaFixture()..available = _enabled ? ['001'] : [];
-      media.install();
-      final bridge = _StartupBridge();
-      addTearDown(bridge.source.close);
-      final store = (await t.runAsync(() => bootstrap(bridge: bridge)))!;
-      addTearDown(store.dispose);
-      await t.pumpAndSettle();
-      expect(_preview, findsNothing);
-      await _tap(t, find.byKey(const Key('tab-records')));
-      expect(_preview, _enabled ? findsOneWidget : findsNothing);
-      expect(_sleep(t), _enabled ? '7小时30分' : '—');
-      expect(bridge.imports, 0);
-      expect(bridge.writes, 0);
-      expect(store.days, isEmpty);
+  for (final measured in [true, false]) {
+    testWidgets('v1 samples are excluded from report UI (measured=$measured)', (
+      t,
+    ) async {
+      final p = MemoryPersistence();
+      const id = 'training-2026-11-04-1';
+      final old = HealthDay(
+        date: _now.subtract(const Duration(days: 1)),
+        sleepMinutes: 505,
+        source: 'App记录',
+        zone: 'Asia/Shanghai',
+      );
+      p.values['healthkit'] = {
+        'fitnessImportVersion': 1,
+        'fitnessEnabled': true,
+        'days': [
+          old.toJson(),
+          if (measured)
+            {
+              ...HealthDay(
+                date: _now,
+                source: 'watch',
+                zone: 'UTC',
+                sleepMinutes: 390,
+              ).toJson(),
+              'exercise_minutes': 60,
+              'field_sources': {'exercise_minutes': 'App记录'},
+            },
+        ],
+        'aiDayIds': [old.id],
+        'sessions': [
+          {
+            'id': id,
+            'started_at': _now.toIso8601String(),
+            'active_milliseconds': 120000,
+            'status': 'finished',
+          },
+        ],
+        'aiRecordIds': [id],
+      };
+      final before = await p.load('healthkit');
+      final store = await _report(t, p);
+      final preview = !measured && _enabled;
+      expect(_preview, preview ? findsOneWidget : findsNothing);
+      expect(
+        _sleep(t),
+        measured
+            ? '6小时30分'
+            : preview
+            ? '7小时30分'
+            : '—',
+      );
+      expect(find.text('尚无已完成训练'), findsOneWidget);
+      expect(find.text('60 分钟'), findsNothing);
+      if (!preview) {
+        expect(find.text('坤'), findsNothing);
+        expect(find.text('累计 · 0/7 天'), findsOneWidget);
+      }
       expect(store.sessions, isEmpty);
       expect(store.snapshot.state, isNull);
-      if (_enabled) {
-        expect(media.calls, isNot(contains('listAvailableBuiltIns')));
-      } else {
-        expect(media.calls, contains('listAvailableBuiltIns'));
-      }
+      expect(p.values['healthkit'], before);
       await t.pumpWidget(const SizedBox());
-    },
-  );
+    });
+  }
+
+  testWidgets('available courses never seed history in either build', (
+    t,
+  ) async {
+    final media = CourseMediaFixture()
+      ..available = ['001']
+      ..user.addAll([
+        {'id': 'local', 'title': '练习文件', 'kind': 'file'},
+        {'id': 'link-only', 'title': '外部课程', 'kind': 'link'},
+      ]);
+    media.install();
+    final bridge = _StartupBridge();
+    addTearDown(bridge.source.close);
+    final store = (await t.runAsync(() => bootstrap(bridge: bridge)))!;
+    addTearDown(store.dispose);
+    await t.pumpAndSettle();
+    expect(_preview, findsNothing);
+    await _tap(t, find.byKey(const Key('tab-records')));
+    expect(_preview, _enabled ? findsOneWidget : findsNothing);
+    expect(_sleep(t), _enabled ? '7小时30分' : '—');
+    expect(
+      store.fitnessCourses.map((c) => c['id']),
+      _enabled ? isEmpty : orderedEquals(['001', 'local']),
+    );
+    expect(store.personalizationEnabled, isFalse);
+    expect(bridge.imports, 0);
+    expect(bridge.writes, 0);
+    expect(store.days, isEmpty);
+    expect(store.sessions, isEmpty);
+    expect(store.snapshot.state, isNull);
+    if (_enabled) {
+      expect(media.calls, isNot(contains('listAvailableBuiltIns')));
+    } else {
+      expect(media.calls, contains('listAvailableBuiltIns'));
+    }
+    await t.pumpWidget(const SizedBox());
+  });
 }

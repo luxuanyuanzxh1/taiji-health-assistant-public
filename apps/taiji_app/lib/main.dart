@@ -44,12 +44,14 @@ Future<AppStore> bootstrap({AppleBridge? bridge}) async {
     ),
   );
   await store.initialize();
-  // The normal course import writes history. A preview must not seed the store.
+  // A presentation needs no local course access. A missing catalog must not block reports.
   if (!reportPreviewEnabled) {
     try {
-      final catalog = await loadCourseCatalog();
-      final available = await const CourseMedia().availableBuiltIns();
-      final user = await const CourseMedia().userCourses();
+      final (catalog, available, user) = await (
+        loadCourseCatalog(),
+        const CourseMedia().availableBuiltIns(),
+        const CourseMedia().userCourses(),
+      ).wait.timeout(const Duration(seconds: 8));
       await store.configureFitness([
         for (final course in [
           ...catalog.where((c) => available.contains(c.id)),

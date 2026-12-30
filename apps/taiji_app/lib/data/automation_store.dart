@@ -48,7 +48,7 @@ extension AutomationStore on AppStore {
     Map<String, dynamic> metadata = const {},
   }) => _commit(() {
     _data['chat'] = [
-      ...chat,
+      ..._maps('chat'),
       {'id': _newChatId(), 'role': 'user', 'text': text},
       {'role': 'assistant', 'text': receipt, 'source': 'action', ...metadata, 'id': _newChatId()},
     ];

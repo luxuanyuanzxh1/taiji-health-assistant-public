@@ -782,13 +782,10 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
             Expanded(child: caption('每日一观 · 客观记录')),
           ],
         ),
-        Bagua(
-          state: (snapshot ?? s.snapshot).state ?? EightState.kun,
-          size: compact ? 110 : 160,
-        ),
+        Bagua(state: (snapshot ?? s.snapshot).state, size: compact ? 110 : 160),
         Text(
           (snapshot ?? s.snapshot).state == null
-              ? '坤 · 暂定（资料不足）'
+              ? '资料不足 · 暂不定态'
               : '${(snapshot ?? s.snapshot).state!.chineseName} · ${(snapshot ?? s.snapshot).state!.label}',
           style: const TextStyle(
             fontFamily: kIsWeb ? 'TaijiSans' : 'Songti SC',
@@ -800,7 +797,7 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
         const SizedBox(height: 7),
         caption(
           (snapshot ?? s.snapshot).state == null
-              ? '这是资料不足时的占位，不代表身体状况；补充记录后更新。'
+              ? '有足够的可比记录后才会显示状态。'
               : '看见动静与节律，依照自己的安排慢慢来。',
         ),
         const SizedBox(height: 8),
@@ -1416,7 +1413,7 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
           onPressed: () => widget.open('detail'),
           child: Text(
             s.snapshot.state == null
-                ? '坤 · 暂定（资料不足） · 查看依据'
+                ? '资料不足 · 暂不定态 · 查看依据'
                 : '${s.stateName} · 查看依据',
           ),
         ),
@@ -1494,7 +1491,7 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
         children: [
           heading(
             reportSnapshot.state == null
-                ? '状态占位 · 资料不足'
+                ? '资料不足 · 暂不定态'
                 : reportSnapshot.assessmentProvider == 'jev'
                 ? 'Jev 判断'
                 : '本机规则判断',
@@ -2525,18 +2522,19 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
       ),
     );
     final todaySnapshot = reportSnapshot;
+    final displayState = preview ? EightState.kun : todaySnapshot.state;
     final historyStart = period <= 1
         ? end.subtract(const Duration(days: 6))
         : start;
     final history = <DateTime, Map<String, dynamic>>{};
     Map<String, dynamic>? latestScoped;
     DateTime? latestDate;
-    final ordered =
-        (s.fitnessEnabled ? <Map<String, dynamic>>[] : savedSnapshots)..sort(
-          (a, b) =>
-              DateTime.parse(a['as_of'] as String)
-                  .compareTo(DateTime.parse(b['as_of'] as String)),
-        );
+    final ordered = savedSnapshots
+      ..sort(
+        (a, b) =>
+            DateTime.parse(a['as_of'] as String)
+                .compareTo(DateTime.parse(b['as_of'] as String)),
+      );
     for (final item in ordered) {
       final date = civilDate(DateTime.parse(item['as_of'] as String).toLocal());
       if (!date.isBefore(historyStart) &&
@@ -2549,19 +2547,6 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
       if (item['source'] == source && item['zone'] == zone) {
         latestScoped = item;
         latestDate = date;
-      }
-    }
-    if (s.fitnessEnabled) {
-      for (final day in savedDays) {
-        if (!day.date.isBefore(historyStart) && !day.date.isAfter(end)) {
-          history[day.date] = StateEngine()
-              .evaluate(
-                savedDays,
-                asOf: day.date,
-                sleepGoalMinutes: s.goal ?? 480,
-              )
-              .toJson();
-        }
       }
     }
     final showToday =
@@ -2697,15 +2682,10 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
               onTap: () => widget.open('detail'),
               child: Column(
                 children: [
-                  Center(
-                    child: Bagua(
-                      state: todaySnapshot.state ?? EightState.kun,
-                      size: 112,
-                    ),
-                  ),
+                  Center(child: Bagua(state: displayState, size: 112)),
                   const SizedBox(height: 4),
                   Text(
-                    todaySnapshot.state?.chineseName ?? '坤',
+                    displayState?.chineseName ?? '暂不定态',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontFamily: kIsWeb ? 'TaijiSans' : 'Songti SC',
@@ -2723,13 +2703,15 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
               style: const TextStyle(fontSize: 13, color: muted),
             ),
             ReportHistory(
+              preview: preview,
               period: period,
               start: start,
               end: end,
               today: today,
               saved: history,
               current:
-                  showToday || (inPeriod(today) && (preview || anchor == null))
+                  (showToday && todaySnapshot.state != null) ||
+                      (preview && inPeriod(today))
                   ? todaySnapshot
                   : null,
             ),
@@ -2819,13 +2801,14 @@ class _FeaturePageState extends State<FeaturePage> with WidgetsBindingObserver {
             ],
           ),
         ),
-        FitnessReportCard(
-          store: s,
-          reportKey:
-              'health:${start.toIso8601String().substring(0, 10)}:${end.toIso8601String().substring(0, 10)}',
-          contextValue: s.healthReportContext(start, end),
-          generate: () => s.generateHealthReport(start, end),
-        ),
+        if (rows.isNotEmpty || sessions.isNotEmpty)
+          FitnessReportCard(
+            store: s,
+            reportKey:
+                'health:${start.toIso8601String().substring(0, 10)}:${end.toIso8601String().substring(0, 10)}',
+            contextValue: s.healthReportContext(start, end),
+            generate: () => s.generateHealthReport(start, end),
+          ),
       ],
       const ReferenceScene(scene: 'footer'),
     ];

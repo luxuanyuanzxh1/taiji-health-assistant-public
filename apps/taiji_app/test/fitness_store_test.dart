@@ -8,6 +8,7 @@ import 'package:taiji_app/domain/assistant_service.dart';
 
 import 'app_flow_test.dart' show MemoryPersistence;
 import 'course_training_store_test.dart' show ReferenceCamera;
+import 'fixtures/recorded_workouts.dart';
 
 class FinalScoreCamera extends ReferenceCamera {
   @override
@@ -79,35 +80,43 @@ void main() {
     },
   );
   test(
-    'failed pre-import backup preserves data; successful merge only runs once',
+    'loading courses never imports, fills gaps or writes preferences',
     () async {
       final disk = FitnessDisk()..backupFails = true;
       disk.values['healthkit'] = {
         'chat': [
           {'role': 'user', 'text': 'fixture retained'},
         ],
+        'days': recordedWorkouts(now)['days'],
+        'personalMemory': {'entries': []},
+        'personalizationEnabled': false,
       };
+      final before = await disk.load('healthkit');
       final store = AppStore(disk, clock: () => now);
       addTearDown(store.dispose);
       await store.initialize();
-      expect(await store.configureFitness(courses), false);
+      expect(await store.configureFitness(courses), true);
+      expect(await store.configureFitness(courses), true);
       expect(store.sessions, isEmpty);
-      expect(store.chat.single['text'], 'fixture retained');
-      disk.backupFails = false;
-      expect(await store.configureFitness(courses), true);
-      expect(store.sessions.length, 36);
-      expect(disk.markdown, contains('我的AI档案'));
-      expect(await store.configureFitness(courses), true);
-      expect(disk.backups, 2);
-      expect(store.sessions.length, 36);
+      expect(store.days.single.sleepMinutes, 411);
+      expect(store.days.single.exerciseMinutes, isNull);
+      expect(store.reportDays.single.source, 'watch');
+      expect(store.recommendedCourse()?['id'], '001');
+      expect(store.personalizationEnabled, isFalse);
+      expect(disk.markdown, isNull);
+      expect(disk.backups, 0);
+      expect(disk.values['healthkit'], before);
     },
   );
+
+  FitnessDisk withWorkouts() =>
+      FitnessDisk()..values['healthkit'] = recordedWorkouts(now);
   test(
-    'record context and actions share IDs; no bulk model calls on import',
+    'record context and actions share IDs without calls on course discovery',
     () async {
       final payloads = <Map<String, String>>[];
       final store = AppStore(
-        FitnessDisk(),
+        withWorkouts(),
         clock: () => now,
         assistantService: RemoteAssistantAdapter(
           transport: (p, c) async {
@@ -136,7 +145,7 @@ void main() {
   test('report caches actual receipts and failed refresh preserves previous report', () async {
     var calls = 0, fail = false;
     final store = AppStore(
-      FitnessDisk(),
+      withWorkouts(),
       clock: () => now,
       assistantService: RemoteAssistantAdapter(
         transport: (p, c) async {
@@ -172,7 +181,7 @@ void main() {
     final reportGate = Completer<Map<String, Object?>>();
     var reportCancelled = false;
     final store = AppStore(
-      FitnessDisk(),
+      withWorkouts(),
       clock: () => now,
       assistantService: RemoteAssistantAdapter(
         transport: (p, c) {
@@ -203,7 +212,8 @@ void main() {
   test(
     'memory extraction, correction, suppression and file retry persist',
     () async {
-      final disk = FitnessDisk();
+      final disk = FitnessDisk()
+        ..values['healthkit'] = {'personalizationEnabled': true};
       final store = AppStore(
         disk,
         clock: () => now,
@@ -251,7 +261,7 @@ void main() {
       final seen = <String>[];
       var memoryCalls = 0;
       final store = AppStore(
-        FitnessDisk(),
+        withWorkouts(),
         clock: () => now,
         assistantService: RemoteAssistantAdapter(
           transport: (p, c) async {
